@@ -96,20 +96,18 @@
   h1{ font-size:clamp(2.6rem,6.1vw,4.5rem); font-weight:700; line-height:1.03; letter-spacing:-.038em; }
   .hero .lead{ font-size:1.2rem; margin-top:24px; }
   .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
-  .hero-status{ margin-top:26px; color:var(--text-2); font-size:.97rem; }
   .hero-photo{ position:relative; max-width:360px; width:100%; justify-self:end; }
   .hero-photo img{ width:100%; aspect-ratio:1/1.12; object-fit:cover; object-position:50% 30%; border-radius:28px; }
 
   /* Trabalhos */
   .work{ background:var(--bg-2); }
-  .case{
-    display:grid; grid-template-columns:1fr 1.15fr; margin-top:28px; overflow:hidden;
-    background:var(--bg); border-radius:24px;
-  }
-  .work .lead + .case{ margin-top:52px; }
-  .case-visual{ padding:40px 36px; color:#fff; display:flex; flex-direction:column; gap:38px; justify-content:space-between; }
-  .case-visual img{ height:52px; width:auto; max-width:210px; object-fit:contain; object-position:left; }
-  .v-cabergs{ background:#e3eff7; color:#143c63; }
+  .projects{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px 32px; margin-top:44px; }
+  .project{ position:relative; }
+  .shot{ aspect-ratio:16/10; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:#fff; }
+  .shot > img[width]{ width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .6s var(--ease); }
+  .linked:hover .shot > img{ transform:scale(1.03); }
+  .panel{ border:0; color:#fff; padding:34px 36px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; }
+  .panel > img{ height:46px; width:auto; max-width:210px; object-fit:contain; object-position:left; align-self:flex-start; }
   .v-caltech{ background:#1d4a2b; }
   .v-palladium{ background:#3a2b25; }
   .flow{ position:relative; display:grid; gap:20px; }
@@ -118,35 +116,18 @@
   .flow li::before{ content:""; position:absolute; left:0; top:5px; width:13px; height:13px; border-radius:50%; border:2.5px solid currentColor; }
   .flow li:last-child::before{ background:currentColor; }
   .flow li:not(:last-child)::after{ content:""; position:absolute; left:5.5px; top:22px; bottom:-21px; width:2px; background:currentColor; opacity:.45; }
-  .case-body{ padding:40px; }
-  .case-meta{ color:var(--text-2); font-size:.95rem; }
-  .case h3{ font-size:1.62rem; font-weight:600; letter-spacing:-.02em; line-height:1.2; margin:6px 0 14px; }
-  .case-body > p:not(.case-meta){ color:var(--text-2); }
-  .points{ margin:18px 0 22px; display:grid; gap:10px; }
-  .points li{ padding-left:22px; position:relative; }
-  .points li::before{ content:""; position:absolute; left:2px; top:.68em; width:8px; height:2px; background:var(--accent); }
-  .stack{ font-size:.95rem; font-weight:500; padding-top:18px; border-top:1px solid var(--line); }
-  .case-links{ display:flex; flex-wrap:wrap; gap:4px 24px; margin-top:10px; }
-  .case-links a{ color:var(--accent); font-weight:500; font-size:.97rem; padding:8px 0; }
-  .case-links a:hover{ text-decoration:underline; text-underline-offset:4px; }
-  .case-links i{ font-size:.72em; margin-left:6px; }
+  .project h3{ font-size:1.5rem; font-weight:600; letter-spacing:-.02em; line-height:1.2; margin:22px 0 8px; }
+  .project h3 a::after{ content:""; position:absolute; inset:0; border-radius:20px; }
+  .project h3 i{ font-size:.58em; margin-left:10px; color:var(--accent); vertical-align:.18em; }
+  .linked:hover h3{ color:var(--accent); }
+  .project p{ color:var(--text-2); max-width:48ch; }
+  .project .stack{ margin-top:8px; color:var(--text); font-size:.95rem; font-weight:500; }
 
   /* Tecnologias */
   .tech{ margin-top:48px; border-top:1px solid var(--line); }
-  .tech > div{ display:grid; grid-template-columns:200px 1.2fr 1fr; gap:32px; padding:26px 0; border-bottom:1px solid var(--line); }
+  .tech > div{ display:grid; grid-template-columns:200px 1fr; gap:32px; padding:26px 0; border-bottom:1px solid var(--line); }
   .tech dt{ font-weight:600; }
-  .tech dd:nth-of-type(1){ font-family:"SF Pro Display",-apple-system,"Segoe UI",sans-serif; font-weight:600; font-size:1.22rem; line-height:1.45; letter-spacing:-.01em; }
-  .tech dd:nth-of-type(2){ color:var(--text-2); }
-
-  /* Sobre */
-  .about{ background:var(--bg-2); }
-  .about .wrap{ display:grid; grid-template-columns:1.2fr 1fr; gap:72px; }
-  .about p + p{ margin-top:16px; }
-  .about-text p{ color:var(--text-2); font-size:1.08rem; max-width:58ch; }
-  .about h2{ margin-bottom:22px; }
-  .study h3{ font-size:1.2rem; font-weight:600; margin-bottom:18px; }
-  .study li{ padding:14px 0; border-top:1px solid var(--line); }
-  .study li span{ display:block; color:var(--text-2); font-size:.95rem; }
+  .tech dd{ font-family:"SF Pro Display",-apple-system,"Segoe UI",sans-serif; font-weight:600; font-size:1.22rem; line-height:1.45; letter-spacing:-.01em; }
 
   /* Contato */
   .contact{ background:var(--navy); color:#fff; }
@@ -175,12 +156,13 @@
   @media (max-width:860px){
     section{ padding:72px 0; }
     .hero{ padding:36px 0 64px; }
-    .hero .wrap,.case,.about .wrap,.contact .wrap{ grid-template-columns:minmax(0,1fr); }
+    .hero .wrap,.projects,.contact .wrap{ grid-template-columns:minmax(0,1fr); }
     .hero .wrap{ gap:40px; }
     .hero-photo{ justify-self:start; max-width:100%; }
     .hero-photo img{ aspect-ratio:4/3.4; object-position:50% 25%; }
-    .about .wrap,.contact .wrap{ gap:44px; }
-    .case-visual,.case-body{ padding:30px 24px; }
+    .projects{ gap:44px; }
+    .contact .wrap{ gap:44px; }
+    .panel{ aspect-ratio:auto; padding:28px 24px; }
     .tech > div{ grid-template-columns:1fr; gap:6px; padding:22px 0; }
     .menu-toggle{ display:grid; }
     .nav-links{
@@ -208,7 +190,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#trabalhos">Trabalhos</a></li>
       <li><a href="#tecnologias">Tecnologias</a></li>
-      <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <div class="nav-actions">
@@ -225,12 +206,11 @@
       <div>
         <p class="hero-role">Kauã Torres, desenvolvedor full stack</p>
         <h1>Sistemas que empresas usam no dia a dia.</h1>
-        <p class="lead">Desenvolvo, integro e mantenho aplicações corporativas com C#, Java, Node.js, React e Oracle PL/SQL.</p>
+        <p class="lead">Sites, sistemas internos e automações, do banco de dados à tela.</p>
         <div class="hero-cta">
           <a href="#trabalhos" class="btn btn-primary">Ver trabalhos</a>
-          <a href="assets/curriculo-kaua-torres.pdf" class="btn btn-line" download><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>Baixar currículo</a>
+          <a href="#contato" class="btn btn-line">Entrar em contato</a>
         </div>
-        <p class="hero-status">Porto Alegre, RS. Disponível para vagas remotas ou híbridas.</p>
       </div>
       <div class="hero-photo">
         <img src="assets/kaua.jpg" width="400" height="400" alt="Kauã Torres sorrindo, com o pôr do sol ao fundo">
@@ -241,118 +221,59 @@
   <section id="trabalhos" class="work">
     <div class="wrap">
       <h2>Trabalhos</h2>
-      <p class="lead">Três empresas, três problemas diferentes: integrar sistemas antigos, automatizar relatórios e digitalizar controles internos.</p>
-
-      <article class="case reveal">
-        <div class="case-visual v-cabergs">
-          <img src="assets/cabergs.png" alt="Cabergs Saúde">
-          <ol class="flow" aria-label="Como funcionava a integração">
-            <li>Sistemas legados<span>Aplicações internas em produção</span></li>
-            <li>Integração<span>APIs Java e rotinas em PL/SQL</span></li>
-            <li>ERP MV<span>Novo sistema de gestão</span></li>
-          </ol>
-        </div>
-        <div class="case-body">
-          <p class="case-meta">Desenvolvedor de software, ago. 2024 a jul. 2026</p>
-          <h3>Sistemas e migração para o ERP MV</h3>
-          <p>Evolução e sustentação das aplicações de uma operadora de saúde, usadas por áreas internas, beneficiários e credenciados.</p>
-          <ul class="points">
-            <li>Novas funcionalidades em C# e ASP.NET.</li>
-            <li>Participação na migração de sistemas legados para o ERP MV.</li>
-            <li>Consultas, procedures e rotinas em Oracle PL/SQL.</li>
-            <li>Investigação e correção de incidentes em produção.</li>
-            <li>Criação do Comunica, o blog de notícias, programas e revistas.</li>
-          </ul>
-          <p class="stack">C#, ASP.NET, Java, Oracle PL/SQL</p>
-          <div class="case-links">
-            <a href="https://comunica.cabergs.org.br/" target="_blank" rel="noopener">Ver o Comunica<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            <a href="https://www.cabergs.org.br/" target="_blank" rel="noopener">Site da Cabergs<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <div class="projects">
+        <article class="project reveal linked">
+          <div class="shot"><img src="assets/tela-comunica.png" width="800" height="500" alt="Página inicial do Comunica Cabergs"></div>
+          <h3><a href="https://comunica.cabergs.org.br/" target="_blank" rel="noopener">Comunica Cabergs<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+          <p>Blog da Cabergs Saúde com notícias, programas e revista online.</p>
+          <p class="stack">C#, ASP.NET, PL/SQL</p>
+        </article>
+        <article class="project reveal linked">
+          <div class="shot"><img src="assets/tela-cabergs.png" width="800" height="500" alt="Página inicial do site da Cabergs Saúde"></div>
+          <h3><a href="https://www.cabergs.org.br/" target="_blank" rel="noopener">Site da Cabergs Saúde<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+          <p>Novas funcionalidades, correções e manutenção de páginas e sistemas.</p>
+          <p class="stack">C#, ASP.NET, PL/SQL</p>
+        </article>
+        <article class="project reveal">
+          <div class="shot panel v-caltech">
+            <img src="assets/caltech.png" alt="Caltech">
+            <ol class="flow" aria-label="Como o robô funciona">
+              <li>Dados dos sistemas internos<span>Extração automática</span></li>
+              <li>Relatório em PDF<span>Gerado pelo robô</span></li>
+              <li>WhatsApp<span>Entrega da mensagem</span></li>
+            </ol>
           </div>
-        </div>
-      </article>
-
-      <article class="case reveal">
-        <div class="case-visual v-caltech">
-          <img src="assets/caltech.png" alt="Caltech">
-          <ol class="flow" aria-label="Como o robô funciona">
-            <li>Dados dos sistemas internos<span>Extração automática</span></li>
-            <li>Relatório em PDF<span>Gerado em Node.js</span></li>
-            <li>WhatsApp<span>Envio para quem precisa</span></li>
-          </ol>
-        </div>
-        <div class="case-body">
-          <p class="case-meta">Projeto freelancer, 2024</p>
-          <h3>Robô de relatórios via WhatsApp</h3>
-          <p>Uma automação que gera os relatórios da empresa e entrega direto no WhatsApp, com um painel web para acompanhar as informações.</p>
-          <ul class="points">
-            <li>Integração dos sistemas internos com o canal de mensagens.</li>
-            <li>Painel de acompanhamento em React.</li>
-            <li>Implantação em servidor Linux.</li>
-          </ul>
-          <p class="stack">Node.js, React, Linux VPS</p>
-          <div class="case-links">
-            <a href="https://www.caltechagro.com/" target="_blank" rel="noopener">Site da Caltech Agro<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <h3>Robô de relatórios no WhatsApp</h3>
+          <p>Gera os relatórios da Caltech Agro, envia por mensagem e mostra tudo em um painel web.</p>
+          <p class="stack">Node.js, React, Linux</p>
+        </article>
+        <article class="project reveal">
+          <div class="shot panel v-palladium">
+            <img src="assets/palladium.svg" alt="Palladium Hotel Group">
+            <ol class="flow" aria-label="Como funciona o controle de materiais">
+              <li>Saída de material<span>Registro no sistema</span></li>
+              <li>Assinatura digital<span>Confirmação na hora</span></li>
+              <li>Histórico<span>Movimentações rastreáveis</span></li>
+            </ol>
           </div>
-        </div>
-      </article>
-
-      <article class="case reveal">
-        <div class="case-visual v-palladium">
-          <img src="assets/palladium.svg" alt="Palladium Hotel Group">
-          <ol class="flow" aria-label="Como funciona o controle de materiais">
-            <li>Saída de material<span>Registro no sistema</span></li>
-            <li>Assinatura digital<span>Confirmação do responsável</span></li>
-            <li>Histórico rastreável<span>Consulta das movimentações</span></li>
-          </ol>
-        </div>
-        <div class="case-body">
-          <p class="case-meta">Projeto freelancer, 2023</p>
-          <h3>Avaliação de equipe e controle de materiais</h3>
-          <p>Dois sistemas internos de gestão para a rede de hotéis, com regras de negócio próprias.</p>
-          <ul class="points">
-            <li>Avaliação de desempenho e feedback de colaboradores.</li>
-            <li>Controle de saída de materiais com assinatura digital.</li>
-            <li>APIs, modelagem do banco e participação na arquitetura.</li>
-          </ul>
-          <p class="stack">PHP, Laravel 10</p>
-          <div class="case-links">
-            <a href="https://www.palladiumhotelgroup.com/pt" target="_blank" rel="noopener">Site do Palladium<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </article>
+          <h3>Gestão interna do Palladium</h3>
+          <p>Controle de saída de materiais com assinatura digital e sistema de feedback de colaboradores.</p>
+          <p class="stack">Laravel 10</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="tecnologias">
     <div class="wrap">
-      <h2>Tecnologias e onde usei</h2>
+      <h2>Tecnologias</h2>
       <dl class="tech">
-        <div><dt>Backend</dt><dd>C#, ASP.NET, Java, Spring Boot, Node.js, PHP, Laravel, Python</dd><dd>C# e Java na Cabergs, Node.js na Caltech e Laravel no Palladium.</dd></div>
-        <div><dt>Banco de dados</dt><dd>Oracle PL/SQL, MySQL, PostgreSQL</dd><dd>PL/SQL na Cabergs, em regras de negócio e operações.</dd></div>
-        <div><dt>Frontend</dt><dd>React, JavaScript, HTML5, CSS3, Tailwind, Bootstrap</dd><dd>React no painel da Caltech.</dd></div>
-        <div><dt>Integrações</dt><dd>APIs REST, ERP MV, WhatsApp, Mercado Pago, PagSeguro, PayPal, Stripe</dd><dd>Sistemas corporativos, mensagens e pagamentos.</dd></div>
-        <div><dt>Ferramentas</dt><dd>Git, Linux, AWS, Scrum</dd><dd>Linux na implantação do robô da Caltech.</dd></div>
+        <div><dt>Backend</dt><dd>C#, ASP.NET, Java, Spring Boot, Node.js, PHP, Laravel, Python</dd></div>
+        <div><dt>Banco de dados</dt><dd>Oracle PL/SQL, MySQL, PostgreSQL</dd></div>
+        <div><dt>Frontend</dt><dd>React, JavaScript, HTML5, CSS3, Tailwind, Bootstrap</dd></div>
+        <div><dt>Integrações</dt><dd>APIs REST, ERP MV, WhatsApp, Mercado Pago, PagSeguro, PayPal, Stripe</dd></div>
+        <div><dt>Ferramentas</dt><dd>Git, Linux, AWS, Scrum</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section id="sobre" class="about">
-    <div class="wrap">
-      <div class="about-text">
-        <h2>Sobre mim</h2>
-        <p>Comecei com projetos freelancer e depois passei dois anos no time de desenvolvimento da Cabergs, em Porto Alegre.</p>
-        <p>Lá criei funcionalidades, corrigi incidentes em produção e participei da migração de sistemas legados para o ERP MV, sempre em contato com as áreas de negócio.</p>
-        <p>Hoje busco uma oportunidade em backend ou full stack, de preferência com Java, C# ou Node.js.</p>
-      </div>
-      <div class="study">
-        <h3>Formação e cursos</h3>
-        <ul>
-          <li>Análise e Desenvolvimento de Sistemas<span>UNIASSELVI, conclusão prevista para dez. 2026</span></li>
-          <li>Java Completo: POO e Projetos<span>Udemy, Nelio Alves</span></li>
-          <li>Spring Boot API REST<span>Alura</span></li>
-          <li>NodeJS: The Complete Guide<span>Udemy, Maximilian Schwarzmüller</span></li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -360,7 +281,7 @@
     <div class="wrap">
       <div>
         <h2>Vamos conversar?</h2>
-        <p class="lead">Tem uma vaga ou um projeto em mente? Me chame por email ou WhatsApp.</p>
+        <p class="lead">Tem um projeto em mente? Me chame por email ou WhatsApp.</p>
         <div class="hero-cta">
           <a href="mailto:kaua.3010@gmail.com" class="btn btn-primary">Enviar email</a>
           <a href="https://wa.me/5551993268867" target="_blank" rel="noopener" class="btn btn-line"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chamar no WhatsApp</a>
@@ -371,6 +292,7 @@
         <li><a href="tel:+5551993268867"><i class="fa-solid fa-phone" aria-hidden="true"></i>(51) 99326-8867</a></li>
         <li><a href="https://linkedin.com/in/kauatorress" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
         <li><a href="https://github.com/kauatorres" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="assets/curriculo-kaua-torres.pdf" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Currículo em PDF</a></li>
         <li><a href="https://instagram.com/kauatorress" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a></li>
       </ul>
     </div>
